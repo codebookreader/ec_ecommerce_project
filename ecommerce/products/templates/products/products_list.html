@@ -1,1 +1,35 @@
-<p>Products</p>
+ {% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product List</title>
+  <link rel="stylesheet" href="{% static 'products/css/style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>Available Products</h1>
+    <a href="{% url 'add_product' %}" class="btn">+ Add Product</a>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+      {% for product in products %}
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>${{ product.price }}</td>
+        <td>{{ product.description|truncatechars:50 }}</td>
+        <td>
+          <a href="{% url 'edit_product' product.id %}" class="btn small">Edit</a>
+          <a href="{% url 'delete_product' product.id %}" class="btn small danger">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No products added yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>
