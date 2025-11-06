@@ -8,8 +8,8 @@
 <body>
   <div class="container">
     <h1>Available Products</h1>
-    <a href="{% url 'add_product' %}" class="btn">+ Add Product</a>
-    <table>
+    {% comment %} <a href="{% url 'add_product' %}" class="btn">+ Add Product</a> {% endcomment %}
+    {% comment %} <table>
       <tr>
         <th>Name</th>
         <th>Price</th>
@@ -29,7 +29,7 @@
       {% empty %}
       <tr><td colspan="4">No products added yet.</td></tr>
       {% endfor %}
-    </table>
+    </table> {% endcomment %}
   </div>
 </body>
 </html>

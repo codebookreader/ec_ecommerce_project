@@ -12,11 +12,11 @@
     <div class="container">
         <h1>Add a New Product</h1>
 
-        <form method="POST" enctype="multipart/form-data">
+        {% comment %} <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
             {{ form.as_p }}
             <button type="submit" class="btn">Save Product</button>
-        </form>
+        </form> {% endcomment %}
 
         <a href="/" class="back-link">← Back to Home</a>
     </div>
